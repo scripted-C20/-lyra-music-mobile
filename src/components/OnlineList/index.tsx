@@ -19,12 +19,14 @@ export interface OnlineListProps {
   checkHomePagerIdle?: boolean
   locateBtnBottom?: ListProps['locateBtnBottom']
   locateBtnVisible?: ListProps['locateBtnVisible']
+  showScrollTopBtn?: ListProps['showScrollTopBtn']
   rowType?: RowInfoType
 }
 export interface OnlineListType {
   setList: (list: LX.Music.MusicInfoOnline[], isAppend?: boolean, showSource?: boolean) => void
   scrollToCurrent: () => void
   scrollToInfo: (info: LX.Music.MusicInfoOnline) => void
+  scrollToTop: () => void
   setStatus: (val: Status) => void
 }
 
@@ -38,6 +40,7 @@ export default forwardRef<OnlineListType, OnlineListProps>(({
   checkHomePagerIdle = false,
   locateBtnBottom,
   locateBtnVisible,
+  showScrollTopBtn,
   rowType,
 }, ref) => {
   const listRef = useRef<ListType>(null)
@@ -57,6 +60,9 @@ export default forwardRef<OnlineListType, OnlineListProps>(({
     },
     scrollToInfo(info) {
       listRef.current?.scrollToInfo(info)
+    },
+    scrollToTop() {
+      listRef.current?.scrollToTop()
     },
     setStatus(val) {
       listRef.current?.setStatus(val)
@@ -109,6 +115,7 @@ export default forwardRef<OnlineListType, OnlineListProps>(({
           checkHomePagerIdle={checkHomePagerIdle}
           locateBtnBottom={locateBtnBottom}
           locateBtnVisible={locateBtnVisible}
+          showScrollTopBtn={showScrollTopBtn}
           rowType={rowType}
         />
         <MultipleModeBar

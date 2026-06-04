@@ -65,6 +65,7 @@ const defaultSetting: LX.AppSetting = {
 
   'statusBarLyric.enable': false,
   'statusBarLyric.isLock': true,
+  'statusBarLyric.flymeLeftSlot': 'music',
   'statusBarLyric.width': 52,
   'statusBarLyric.maxLineNum': 1,
   'statusBarLyric.isSingleLine': true,

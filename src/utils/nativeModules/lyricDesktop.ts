@@ -36,6 +36,7 @@ interface LyricViewOptions {
   isShowToggleAnima: boolean
   isSingleLine: boolean
   isStatusBarMode: boolean
+  flymeLeftSlot?: LX.AppSetting['statusBarLyric.flymeLeftSlot']
   width: number
   maxLineNum: number
   isLock: boolean
@@ -55,6 +56,7 @@ const buildLyricViewPayload = (options: LyricViewOptions) => ({
   isSingleLine: options.isSingleLine,
   isShowToggleAnima: options.isShowToggleAnima,
   isStatusBarMode: options.isStatusBarMode,
+  flymeLeftSlot: options.flymeLeftSlot ?? 'music',
   isLock: options.isLock,
   unplayColor: options.unplayColor,
   playedColor: options.playedColor,
@@ -302,6 +304,10 @@ export const setLyricTextPosition = async(textX: LX.AppSetting['desktopLyric.tex
 
 export const setStatusBarLyricTextPosition = async(textX: LX.AppSetting['statusBarLyric.textPosition.x'], textY: LX.AppSetting['statusBarLyric.textPosition.y']): Promise<void> => {
   return LyricModule.setStatusBarLyricTextPosition(textX.toUpperCase(), textY.toUpperCase())
+}
+
+export const setStatusBarFlymeLeftSlot = async(mode: LX.AppSetting['statusBarLyric.flymeLeftSlot']): Promise<void> => {
+  return LyricModule.setStatusBarFlymeLeftSlot(mode)
 }
 
 export const checkOverlayPermission = async(): Promise<void> => {

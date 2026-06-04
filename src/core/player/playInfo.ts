@@ -136,6 +136,13 @@ export const setPlayMusicInfo = (listId: string | null, musicInfo: LX.Download.L
   }
 }
 
+export const rebindPlayMusicInfoToList = (listId: string, musicInfo: LX.Download.ListItem | LX.Music.MusicInfo) => {
+  setPlayListId(listId)
+  playerActions.setPlayMusicInfo(listId, musicInfo, false)
+  const { playIndex, playerPlayIndex } = getPlayIndex(listId, musicInfo, false)
+  playerActions.updatePlayIndex(playIndex, playerPlayIndex)
+}
+
 export const getList = (listId: string | null): LX.Music.MusicInfo[] | LX.Download.ListItem[] => {
   // return listId == LIST_ID_DOWNLOAD ? downloadList : getListMusicSync(listId)
   return listId == LIST_IDS.DOWNLOAD ? [] : getListMusicSync(listId)

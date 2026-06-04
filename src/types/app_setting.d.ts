@@ -342,6 +342,11 @@ declare global {
       'statusBarLyric.isLock': boolean
 
       /**
+       * Flyme 状态栏歌词左侧固定区
+       */
+      'statusBarLyric.flymeLeftSlot': 'music'
+
+      /**
        * 状态栏歌词窗口宽度
        */
       'statusBarLyric.width': number

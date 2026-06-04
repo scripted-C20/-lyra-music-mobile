@@ -217,6 +217,7 @@ export default forwardRef<MusicListType, MusicListProps>(({ componentId }, ref) 
     onLocateCurrent={handleLocateCurrent}
     locateBtnBottom={18}
     locateBtnVisible={true}
+    showScrollTopBtn={true}
     ListHeaderComponent={header}
     // progressViewOffset={}
    />

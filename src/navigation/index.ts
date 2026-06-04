@@ -25,9 +25,14 @@ const init = (callback: () => void | Promise<void>) => {
   })
   unRegisterEvent = Navigation.events().registerScreenPoppedListener(({ componentId }) => {
     const isSearchSonglistDetail = global.lx.isSonglistDetailFromSearch && componentId == commonState.componentIds[COMPONENT_IDS.songlistDetail]
+    const isSearchPlayDetail = global.lx.isPlayDetailFromSearch && componentId == commonState.componentIds[COMPONENT_IDS.playDetail]
     removeComponentId(componentId)
     if (isSearchSonglistDetail) {
       global.lx.isSonglistDetailFromSearch = false
+      setNavActiveId('nav_search')
+    }
+    if (isSearchPlayDetail) {
+      global.lx.isPlayDetailFromSearch = false
       setNavActiveId('nav_search')
     }
   })

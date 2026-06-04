@@ -99,6 +99,7 @@ public class LyricModule extends ReactContextBaseJavaModule implements Lifecycle
     Lyric lyric = getStatusBarLyric();
     FlymeStatusBarLyric flymeLyric = getFlymeStatusBarLyric();
     if (flymeLyric.isSupported()) {
+      flymeLyric.setLeftSlotMode(data.hasKey("flymeLeftSlot") ? data.getString("flymeLeftSlot") : "music");
       lyric.setCurrentLyricHandler(flymeLyric::setLyric);
       if (statusBarLyric != null) statusBarLyric.hideDesktopLyric();
       flymeLyric.show();
@@ -324,6 +325,12 @@ public class LyricModule extends ReactContextBaseJavaModule implements Lifecycle
   @ReactMethod
   public void setStatusBarLyricTextPosition(String positionX, String positionY, Promise promise) {
     if (statusBarLyric != null) statusBarLyric.setLyricTextPosition(positionX, positionY);
+    promise.resolve(null);
+  }
+
+  @ReactMethod
+  public void setStatusBarFlymeLeftSlot(String mode, Promise promise) {
+    getFlymeStatusBarLyric().setLeftSlotMode(mode);
     promise.resolve(null);
   }
 

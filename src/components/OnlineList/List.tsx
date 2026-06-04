@@ -36,6 +36,7 @@ export interface ListProps {
   checkHomePagerIdle: boolean
   locateBtnBottom?: number
   locateBtnVisible?: boolean
+  showScrollTopBtn?: boolean
   rowType?: RowInfoType
 }
 export interface ListType {
@@ -47,6 +48,7 @@ export interface ListType {
   getList: () => LX.Music.MusicInfoOnline[]
   scrollToCurrent: () => void
   scrollToInfo: (info: LX.Music.MusicInfoOnline) => void
+  scrollToTop: () => void
   setStatus: (val: Status) => void
 }
 export type Status = 'loading' | 'refreshing' | 'end' | 'error' | 'idle'
@@ -65,6 +67,7 @@ const List = forwardRef<ListType, ListProps>(({
   checkHomePagerIdle,
   locateBtnBottom,
   locateBtnVisible,
+  showScrollTopBtn = false,
   rowType,
 }, ref) => {
   // const t = useI18n()
@@ -133,6 +136,9 @@ const List = forwardRef<ListType, ListProps>(({
     },
     scrollToInfo(info) {
       handleScrollToInfo(info)
+    },
+    scrollToTop() {
+      handleScrollToTop()
     },
     setStatus(val) {
       setStatus(val)
@@ -225,6 +231,12 @@ const List = forwardRef<ListType, ListProps>(({
         animated: true,
       })
     } catch {}
+  }
+  const handleScrollToTop = () => {
+    flatListRef.current?.scrollToOffset({
+      offset: 0,
+      animated: true,
+    })
   }
 
 
@@ -319,6 +331,13 @@ const List = forwardRef<ListType, ListProps>(({
         refreshControl={refreshControl}
         ListFooterComponent={footerComponent}
       />
+      {!visibleMultiSelect && showScrollTopBtn ? (
+        <LocateCurrentBtn
+          type="top"
+          bottom={(locateBtnBottom ?? 12) + ((locateBtnVisible ?? activeIndex > -1) ? 48 : 0)}
+          onPress={handleScrollToTop}
+        />
+      ) : null}
       {(locateBtnVisible ?? activeIndex > -1) && !visibleMultiSelect ? (
         <LocateCurrentBtn
           bottom={locateBtnBottom}

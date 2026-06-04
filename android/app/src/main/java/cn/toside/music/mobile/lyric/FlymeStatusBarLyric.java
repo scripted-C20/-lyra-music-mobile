@@ -91,6 +91,12 @@ public class FlymeStatusBarLyric {
     if (enabled) update(text, playing);
   }
 
+  public void setLeftSlotMode(String mode) {
+    // Flyme's public status-bar lyric contract only supports a ticker lyric
+    // with a left icon. Legacy time modes are intentionally ignored.
+    if (enabled && lastLyric.length() > 0) update(lastLyric, playing);
+  }
+
   private void update(String lyric, boolean isPlaying) {
     if (!enabled || notificationManager == null || !isSupported()) return;
     if (lyric == null || lyric.trim().length() == 0) {
@@ -98,9 +104,10 @@ public class FlymeStatusBarLyric {
     }
 
     createNotificationChannel();
+    int tickerIcon = R.drawable.ic_stat_music_note;
 
     NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-      .setSmallIcon(R.drawable.ic_stat_lyric_transparent)
+      .setSmallIcon(tickerIcon)
       .setPriority(NotificationCompat.PRIORITY_MIN)
       .setOngoing(true)
       .setOnlyAlertOnce(true)
@@ -115,7 +122,7 @@ public class FlymeStatusBarLyric {
     if (flagShowTicker != null && flagShowTicker > 0) notification.flags |= flagShowTicker;
     if (flagUpdateTicker != null && flagUpdateTicker > 0) notification.flags |= flagUpdateTicker;
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && notification.extras != null) {
-      setFlymeTickerExtras(notification.extras, lyric, isPlaying);
+      setFlymeTickerExtras(notification.extras, lyric, tickerIcon);
     }
 
     try {
@@ -129,16 +136,12 @@ public class FlymeStatusBarLyric {
     return flagShowTicker != null && flagShowTicker > 0 && flagUpdateTicker != null && flagUpdateTicker > 0;
   }
 
-  private void setFlymeTickerExtras(Bundle extras, String lyric, boolean isPlaying) {
-    // Flyme status-bar lyric is a private ticker extension. These keys keep the
-    // status-bar area lyric-first instead of showing the app icon beside text.
+  private void setFlymeTickerExtras(Bundle extras, String lyric, int tickerIcon) {
+    // Flyme's official adaptation is Notification.tickerText + a left icon.
+    // Keep to the documented keys only; time/title extras are not supported.
     extras.putBoolean("ticker_icon_switch", false);
-    extras.putInt("ticker_icon", R.drawable.ic_stat_lyric_transparent);
-    extras.putInt("ticker_icon_id", R.drawable.ic_stat_lyric_transparent);
+    extras.putInt("ticker_icon", tickerIcon);
     extras.putString("ticker_text", lyric);
-    extras.putString("ticker_title", lyric);
-    extras.putString("flyme.ticker.text", lyric);
-    extras.putBoolean("flyme.ticker.icon_switch", false);
     extras.putBoolean("flyme.statusbar.lyric", true);
     extras.putBoolean("flyme_status_bar_lyric", true);
     extras.putBoolean("is_music", true);

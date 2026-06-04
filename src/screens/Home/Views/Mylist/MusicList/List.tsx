@@ -264,6 +264,12 @@ const List = forwardRef<ListType, ListProps>(({ onShowMenu, onMuiltSelectMode, o
       })
     } catch {}
   }
+  const handleScrollToTop = () => {
+    flatListRef.current?.scrollToOffset({
+      offset: 0,
+      animated: true,
+    })
+  }
 
 
   const renderItem: FlatListType['renderItem'] = ({ item, index }) => (
@@ -308,6 +314,13 @@ const List = forwardRef<ListType, ListProps>(({ onShowMenu, onMuiltSelectMode, o
         getItemLayout={getItemLayout}
         ListFooterComponent={footerComponent}
       />
+      {!isMultiSelectModeRef.current ? (
+        <LocateCurrentBtn
+          type="top"
+          onPress={handleScrollToTop}
+          bottom={activeIndex > -1 ? 64 : 16}
+        />
+      ) : null}
       {activeIndex > -1 && !isMultiSelectModeRef.current ? <LocateCurrentBtn onPress={handleScrollToCurrent} bottom={16} /> : null}
     </View>
   )

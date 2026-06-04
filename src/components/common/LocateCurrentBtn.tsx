@@ -2,9 +2,10 @@ import { memo } from 'react'
 import { TouchableOpacity, StyleSheet, View } from 'react-native'
 import { useDS } from '@/theme/useDS'
 
-export default memo(({ onPress, bottom = 12 }: {
+export default memo(({ onPress, bottom = 12, type = 'locate' }: {
   onPress: () => void
   bottom?: number
+  type?: 'locate' | 'top'
 }) => {
   const ds = useDS()
 
@@ -22,15 +23,28 @@ export default memo(({ onPress, bottom = 12 }: {
         },
       ]}
     >
-      <View style={styles.locateIcon} pointerEvents="none">
-        <View style={[styles.ring, { borderColor: ds.accent }]} />
-        <View style={[styles.centerDot, { backgroundColor: ds.accent }]} />
-        <View style={[styles.tickTop, { backgroundColor: ds.accent }]} />
-        <View style={[styles.tickRight, { backgroundColor: ds.accent }]} />
-        <View style={[styles.tickBottom, { backgroundColor: ds.accent }]} />
-        <View style={[styles.tickLeft, { backgroundColor: ds.accent }]} />
-        <View style={[styles.playMark, { borderLeftColor: ds.accent }]} />
-      </View>
+      {
+        type == 'top'
+          ? (
+              <View style={styles.topIcon} pointerEvents="none">
+                <View style={[styles.arrowStem, { backgroundColor: ds.accent }]} />
+                <View style={[styles.arrowLeft, { backgroundColor: ds.accent }]} />
+                <View style={[styles.arrowRight, { backgroundColor: ds.accent }]} />
+                <View style={[styles.topLine, { backgroundColor: ds.accent }]} />
+              </View>
+            )
+          : (
+              <View style={styles.locateIcon} pointerEvents="none">
+                <View style={[styles.ring, { borderColor: ds.accent }]} />
+                <View style={[styles.centerDot, { backgroundColor: ds.accent }]} />
+                <View style={[styles.tickTop, { backgroundColor: ds.accent }]} />
+                <View style={[styles.tickRight, { backgroundColor: ds.accent }]} />
+                <View style={[styles.tickBottom, { backgroundColor: ds.accent }]} />
+                <View style={[styles.tickLeft, { backgroundColor: ds.accent }]} />
+                <View style={[styles.playMark, { borderLeftColor: ds.accent }]} />
+              </View>
+            )
+      }
     </TouchableOpacity>
   )
 })
@@ -108,5 +122,42 @@ const styles = StyleSheet.create({
     borderLeftWidth: 5,
     borderTopColor: 'transparent',
     borderBottomColor: 'transparent',
+  },
+  topIcon: {
+    width: 23,
+    height: 23,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  arrowStem: {
+    width: 2,
+    height: 15,
+    borderRadius: 1,
+    marginTop: 4,
+  },
+  arrowLeft: {
+    position: 'absolute',
+    top: 5,
+    left: 6,
+    width: 10,
+    height: 2,
+    borderRadius: 1,
+    transform: [{ rotate: '-45deg' }],
+  },
+  arrowRight: {
+    position: 'absolute',
+    top: 5,
+    right: 6,
+    width: 10,
+    height: 2,
+    borderRadius: 1,
+    transform: [{ rotate: '45deg' }],
+  },
+  topLine: {
+    position: 'absolute',
+    top: 1,
+    width: 14,
+    height: 2,
+    borderRadius: 1,
   },
 })

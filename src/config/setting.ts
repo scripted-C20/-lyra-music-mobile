@@ -12,6 +12,14 @@ import { normalizeColorAlphaToOpacity } from '@/utils/color'
 
 const primitiveType = ['string', 'boolean', 'number']
 const checkPrimitiveType = (val: any): boolean => val === null || primitiveType.includes(typeof val)
+const normalizeStatusBarFlymeLeftSlot = (setting: Partial<LX.AppSetting>) => {
+  if (!setting['statusBarLyric.flymeLeftSlot']) {
+    setting['statusBarLyric.flymeLeftSlot'] = defaultSetting['statusBarLyric.flymeLeftSlot']
+    return
+  }
+  if (setting['statusBarLyric.flymeLeftSlot'] == 'music') return
+  setting['statusBarLyric.flymeLeftSlot'] = defaultSetting['statusBarLyric.flymeLeftSlot']
+}
 
 const mergeSetting = (originSetting: LX.AppSetting, targetSetting?: Partial<LX.AppSetting> | null): {
   setting: LX.AppSetting
@@ -71,8 +79,12 @@ export const updateSetting = (setting?: Partial<LX.AppSetting> | null, isInit: b
   } else originSetting = settingState.setting
 
   const nextSetting = setting ? { ...setting } : setting
-  if (nextSetting) normalizeLyricOverlayEnable(nextSetting)
+  if (nextSetting) {
+    normalizeLyricOverlayEnable(nextSetting)
+    normalizeStatusBarFlymeLeftSlot(nextSetting)
+  }
   const result = mergeSetting(originSetting, nextSetting)
+  normalizeStatusBarFlymeLeftSlot(result.setting)
 
   if (result.setting['statusBarLyric.enable'] && !result.setting['statusBarLyric.isLock']) {
     result.setting['statusBarLyric.isLock'] = true

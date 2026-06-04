@@ -32,6 +32,7 @@ import {
   setStatusBarWidth,
   setLyricTextPosition,
   setStatusBarLyricTextPosition as setStatusBarNativeLyricTextPosition,
+  setStatusBarFlymeLeftSlot as setStatusBarNativeFlymeLeftSlot,
   checkOverlayPermission,
   openOverlayPermissionActivity,
   isFlymeStatusBarLyricSupported,
@@ -71,6 +72,7 @@ const getOverlaySetting = (mode: LyricOverlayMode) => {
       isShowToggleAnima: setting['statusBarLyric.showToggleAnima'],
       isSingleLine: setting['statusBarLyric.isSingleLine'],
       isStatusBarMode: true,
+      flymeLeftSlot: setting['statusBarLyric.flymeLeftSlot'],
       isLock: true,
       unplayColor: resolveThemeLyricColor(setting['statusBarLyric.style.lyricUnplayColor']),
       playedColor: resolveThemeLyricColor(setting['statusBarLyric.style.lyricPlayedColor']),
@@ -253,6 +255,10 @@ export const setStatusBarLyricWidth = async(width: number) => {
 export const setStatusBarLyricTextPosition = async(x: LX.AppSetting['statusBarLyric.textPosition.x'] | null, y: LX.AppSetting['statusBarLyric.textPosition.y'] | null) => {
   if (!settingState.setting['statusBarLyric.enable']) return
   return setStatusBarNativeLyricTextPosition(x ?? settingState.setting['statusBarLyric.textPosition.x'], y ?? settingState.setting['statusBarLyric.textPosition.y'])
+}
+export const setStatusBarLyricFlymeLeftSlot = async(mode: LX.AppSetting['statusBarLyric.flymeLeftSlot']) => {
+  if (!settingState.setting['statusBarLyric.enable']) return
+  return setStatusBarNativeFlymeLeftSlot(mode)
 }
 export const checkDesktopLyricOverlayPermission = checkOverlayPermission
 export const checkStatusBarLyricPermission = async() => {

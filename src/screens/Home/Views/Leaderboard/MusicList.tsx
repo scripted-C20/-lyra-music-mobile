@@ -154,6 +154,7 @@ export default forwardRef<MusicListType, {}>((props, ref) => {
     checkHomePagerIdle
     locateBtnVisible={true}
     locateBtnBottom={18}
+    showScrollTopBtn={true}
     rowType='medium'
    />
 })

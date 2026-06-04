@@ -49,6 +49,7 @@ export default () => {
 
   useBackHandler(useCallback(() => {
     if (global.lx.isSonglistDetailFromSearch && commonState.componentIds.songlistDetail) return false
+    if (global.lx.isPlayDetailFromSearch && commonState.componentIds.playDetail) return false
     if (commonState.navActiveId != 'nav_search') return false
     setNavActiveId(commonState.lastNavActiveId == 'nav_search' ? 'nav_songlist' : commonState.lastNavActiveId)
     return true

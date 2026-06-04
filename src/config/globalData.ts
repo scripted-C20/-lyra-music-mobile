@@ -62,6 +62,7 @@ global.lx = {
   jumpMyListPosition: false,
 
   isSonglistDetailFromSearch: false,
+  isPlayDetailFromSearch: false,
 
   shouldClearSearchOnOpen: false,
 

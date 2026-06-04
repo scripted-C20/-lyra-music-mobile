@@ -43,6 +43,7 @@ interface GlobalData {
   jumpMyListPosition: boolean
 
   isSonglistDetailFromSearch: boolean
+  isPlayDetailFromSearch: boolean
   shouldClearSearchOnOpen: boolean
 
   settingActiveId: SettingScreenIds

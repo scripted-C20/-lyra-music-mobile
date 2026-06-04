@@ -14,6 +14,7 @@ import {
   setStatusBarLyricBackgroundOpacity,
   setStatusBarLyricBackgroundColor,
   setStatusBarLyricColor,
+  setStatusBarLyricFlymeLeftSlot,
   setStatusBarLyricMaxLineNum,
   setStatusBarLyricPosition,
   setStatusBarLyricShowToggleAnima,
@@ -38,6 +39,7 @@ interface StatusPreset {
 
 const BASE_PRESET_SETTING: Partial<LX.AppSetting> = {
   'statusBarLyric.isLock': true,
+  'statusBarLyric.flymeLeftSlot': 'music',
   'statusBarLyric.maxLineNum': 1,
   'statusBarLyric.isSingleLine': true,
   'statusBarLyric.showToggleAnima': false,
@@ -138,6 +140,7 @@ const BACKGROUND_COLORS = [
 
 const RESET_SETTING: Partial<LX.AppSetting> = {
   ...BASE_PRESET_SETTING,
+  'statusBarLyric.flymeLeftSlot': 'music',
   'statusBarLyric.width': 52,
   'statusBarLyric.position.x': 24,
   'statusBarLyric.position.y': 0.6,
@@ -161,6 +164,9 @@ const applyPresetToNative = async(setting: Partial<LX.AppSetting>) => {
     setting['statusBarLyric.style.backgroundColor']!,
     setting['statusBarLyric.style.backgroundOpacity'],
   )
+  if (setting['statusBarLyric.flymeLeftSlot'] != null) {
+    await setStatusBarLyricFlymeLeftSlot(setting['statusBarLyric.flymeLeftSlot'])
+  }
 }
 
 const ColorChip = ({ color, active, onPress }: {
@@ -367,6 +373,9 @@ export default memo(() => {
       <View style={[styles.preview, { backgroundColor: ds.bgCard, borderColor: ds.separator }]}>
         <View style={[styles.phoneBar, { backgroundColor: previewBackgroundColor }]}>
           <View style={[styles.cameraDot, { backgroundColor: ds.bg }]} />
+          <Text size={11} color={previewTextColor} numberOfLines={1} style={styles.previewLeftSlot}>
+            {'\u266A'}
+          </Text>
           <Text size={11} color={previewTextColor} numberOfLines={1} style={styles.previewText}>
             {t('setting_lyric_statusbar_preview')}
           </Text>
@@ -550,6 +559,15 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     opacity: 0.76,
     marginRight: 8,
+  },
+  previewLeftSlot: {
+    minWidth: 54,
+    marginRight: 8,
+    fontWeight: '700',
+    textAlign: 'left',
+    textShadowColor: 'rgba(0, 0, 0, 0.45)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   previewText: {
     flex: 1,

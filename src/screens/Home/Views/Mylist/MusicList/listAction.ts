@@ -1,5 +1,6 @@
 import { addListMusics, removeListMusics, updateListMusicPosition, updateListMusics } from '@/core/list'
 import { playList, playListById, playNext } from '@/core/player/player'
+import { rebindPlayMusicInfoToList } from '@/core/player/playInfo'
 import { addTempPlayList } from '@/core/player/tempPlayList'
 import settingState from '@/store/setting/state'
 import { similar, sortInsert, toOldMusicInfo } from '@/utils'
@@ -133,14 +134,29 @@ export const handleDislikeMusic = async(musicInfo: SelectInfo['musicInfo']) => {
   }
 }
 
+const rebindPreviewSourceToList = (listId: string, musicInfo: LX.Music.MusicInfoOnline) => {
+  const currentMusicInfo = playerState.playMusicInfo.musicInfo
+  if (!currentMusicInfo) return false
+  const currentSource = 'progress' in currentMusicInfo ? currentMusicInfo.metadata.musicInfo.source : currentMusicInfo.source
+  const isCurrentToggledPreview = playerState.playMusicInfo.isTempPlay && currentMusicInfo.id == musicInfo.id && currentSource == musicInfo.source
+  if (!isCurrentToggledPreview) return false
+
+  const listMusicInfo = getListMusicSync(listId).find(item => item.id == musicInfo.id)
+  if (!listMusicInfo) return false
+  rebindPlayMusicInfoToList(listId, listMusicInfo)
+  return true
+}
+
 export const handleToggleSource = async(listId: string, musicInfo: LX.Music.MusicInfo, toggleMusicInfo: LX.Music.MusicInfoOnline) => {
   const list = getListMusicSync(listId)
   const oldId = musicInfo.id
   let oldIdx = list.findIndex(m => m.id == oldId)
   if (oldIdx < 0) {
-    void addListMusics(listId, [toggleMusicInfo], settingState.setting['list.addMusicLocationType'])
+    await addListMusics(listId, [toggleMusicInfo], settingState.setting['list.addMusicLocationType'])
+    rebindPreviewSourceToList(listId, toggleMusicInfo)
     return true
   }
+  const isCurrentOriginal = playerState.playMusicInfo.listId == listId && playerState.playMusicInfo.musicInfo?.id == oldId
   const id = toggleMusicInfo.id
   const index = list.findIndex(m => m.id == id)
   const removeIds = [oldId]
@@ -152,13 +168,12 @@ export const handleToggleSource = async(listId: string, musicInfo: LX.Music.Musi
     })) return false
     removeIds.push(id)
   }
-  void removeListMusics(listId, removeIds).then(async() => {
-    await addListMusics(listId, [toggleMusicInfo], 'bottom')
-    if (index != -1 && index < oldIdx) oldIdx--
-    await updateListMusicPosition(listId, oldIdx, [id])
-    if (playerState.playMusicInfo.listId == listId && playerState.playMusicInfo.musicInfo?.id == oldId) {
-      void playListById(listId, toggleMusicInfo.id)
-    }
-  })
+  await removeListMusics(listId, removeIds)
+  await addListMusics(listId, [toggleMusicInfo], 'bottom')
+  if (index != -1 && index < oldIdx) oldIdx--
+  await updateListMusicPosition(listId, oldIdx, [id])
+  if (!rebindPreviewSourceToList(listId, toggleMusicInfo) && isCurrentOriginal) {
+    void playListById(listId, toggleMusicInfo.id)
+  }
   return true
 }
